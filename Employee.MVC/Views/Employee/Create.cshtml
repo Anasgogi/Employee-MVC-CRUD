@@ -1,0 +1,50 @@
+﻿@using Employee.MVC.Models
+@model Employee
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h2>Create / Update Employee</h2>
+
+<form asp-action="Create" method="post">
+
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+
+        <label>First Name</label>
+
+        <input asp-for="FirstName"
+               class="form-control"
+               id="FirstName" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Last Name</label>
+
+        <input asp-for="LastName"
+               class="form-control"
+               id="LastName" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Email</label>
+
+        <input asp-for="Email"
+               class="form-control"
+               id="Email" />
+
+    </div>
+
+    <button class="btn btn-success">
+
+        @(Model != null && Model.Id > 0 ? "Update" : "Save")
+
+    </button>
+
+</form>
