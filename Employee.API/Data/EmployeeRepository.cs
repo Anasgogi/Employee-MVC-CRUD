@@ -47,13 +47,13 @@ namespace Employee.API.Data
             return employees;
         }
 
-        public global::Employee.API.Models.Employee GetEmployeeById(int id)
+        public global::Employee.API.Models.Employee GetEmployeesById(int id)
         {
             global::Employee.API.Models.Employee emp = new global::Employee.API.Models.Employee();
 
             using (SqlConnection con = GetConnection())
             {
-                SqlCommand cmd = new SqlCommand("sp_GetEmployeeById", con);
+                SqlCommand cmd = new SqlCommand("sp_GetEmployeesById", con);
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.AddWithValue("@Id", id);
@@ -96,7 +96,7 @@ namespace Employee.API.Data
         {
             using (SqlConnection con = GetConnection())
             {
-                SqlCommand cmd = new SqlCommand("sp_UpdateEmployee", con);
+                SqlCommand cmd = new SqlCommand("sp_UpdateEmployees", con);
 
                 cmd.CommandType = CommandType.StoredProcedure;
 
@@ -115,7 +115,7 @@ namespace Employee.API.Data
         {
             using (SqlConnection con = GetConnection())
             {
-                SqlCommand cmd = new SqlCommand("sp_DeleteEmployee", con);
+                SqlCommand cmd = new SqlCommand("sp_DeleteEmployees", con);
 
                 cmd.CommandType = CommandType.StoredProcedure;
 

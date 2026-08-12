@@ -10,7 +10,7 @@ namespace Employee.MVC.Controllers
         public EmployeeController(IHttpClientFactory factory)
         {
             _client = factory.CreateClient();
-            _client.BaseAddress = new Uri("https://localhost:7045/");
+            _client.BaseAddress = new Uri("https://localhost:7001/");
         }
 
         public async Task<IActionResult> Index()
